@@ -92,9 +92,17 @@ class Cs_Command {
 		$binary = $vendor . '/bin/phpcs';
 		WP_CLI::debug( $binary );
 
-		// Force WPCS in installed path config.
-		WP_CLI::debug( "$binary --config-set installed_paths {$vendor}/wp-coding-standards/wpcs" );
-		$ouput  = WP_CLI::launch( "$binary --config-set installed_paths {$vendor}/wp-coding-standards/wpcs", false, true );
+		// Force WPCS and the PHPCSUtils/PHPCSExtra standards it needs in installed path config.
+		$installed_paths = implode(
+			',',
+			array(
+				"{$vendor}/wp-coding-standards/wpcs",
+				"{$vendor}/phpcsstandards/phpcsutils",
+				"{$vendor}/phpcsstandards/phpcsextra",
+			)
+		);
+		WP_CLI::debug( "$binary --config-set installed_paths {$installed_paths}" );
+		$ouput = WP_CLI::launch( "$binary --config-set installed_paths {$installed_paths}", false, true );
 		$stdout = array_filter( preg_split( '/\r\n|\n|\r/', $ouput->stdout ) );
 		foreach ( $stdout as $line ) {
 			WP_CLI::debug( $line );
