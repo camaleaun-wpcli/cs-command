@@ -1,5 +1,10 @@
 {
     "require": {
-        "wp-coding-standards/wpcs": "^2"
+        "wp-coding-standards/wpcs": "^3.4.1"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
     }
 }
